@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-load-generator
+spec:
+  selector:
+    matchLabels:
+      app: python-load-generator
+
+  replicas: {{ .Values.loadGenerator.replicas }}
+  template:
+    metadata:
+      labels:
+        app: python-load-generator
+    spec:
+      containers:
+      - name: python-load-generator
+        image: "{{ .Values.python.image.repository }}:{{ .Values.python.image.tag }}"
+        resources:
+          requests:
+            cpu: "{{ .Values.loadGenerator.resources.requests.cpu }}"
+            memory: "{{ .Values.loadGenerator.resources.requests.memory }}"
+          limits:
+            cpu: "{{ .Values.loadGenerator.resources.limits.cpu }}"
+            memory: "{{ .Values.loadGenerator.resources.limits.memory }}"
+        env:
+        - name: APP_MODE
+          value: "load-generator"
+        envFrom:
+        - configMapRef:
+            name: load-generator-config

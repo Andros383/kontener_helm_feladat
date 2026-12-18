@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes homework</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h1 { margin-bottom: .25rem; }
+    .sub { color: #666; margin-top: 0; }
+    .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+    button { padding: .5rem 1rem; border: 0; border-radius: 6px; background: #326ce5; color: #fff; font-size: 1rem; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    input { width: 5rem; padding: .45rem; font-size: 1rem; }
+    pre { background: #f4f4f6; padding: 1rem; border-radius: 6px; min-height: 6rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes homework</h1>
+  <p class="sub">Nginx frontend &rarr; Python backend</p>
+
+  <div class="row">
+    <button onclick="call('/api/message', this)">Backend üzenet</button>
+    <button onclick="call('/api/info', this)">Backend információ</button>
+    <button onclick="call('/health', this)">Health</button>
+  </div>
+
+  <div class="row">
+    <label for="seconds">Másodperc (max 15):</label>
+    <input id="seconds" type="number" min="1" max="15" value="5">
+    <button onclick="compute(this)">CPU-igényes számítás</button>
+  </div>
+
+  <h3>Válasz</h3>
+  <pre id="out">Kattints egy gombra.</pre>
+
+  <script>
+    const out = document.getElementById('out');
+
+    async function call(path, btn) {
+      btn.disabled = true;
+      out.textContent = 'Kérés: ' + path + ' ...';
+      const t0 = performance.now();
+      try {
+        const res = await fetch(path);
+        const text = await res.text();
+        let body = text;
+        try { body = JSON.stringify(JSON.parse(text), null, 2); } catch (e) {}
+        const ms = Math.round(performance.now() - t0);
+        out.textContent = 'GET ' + path + '\nHTTP ' + res.status + ' (' + ms + ' ms)\n\n' + body;
+      } catch (err) {
+        out.textContent = 'Hiba: ' + err;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function compute(btn) {
+      const s = encodeURIComponent(document.getElementById('seconds').value || 5);
+      return call('/api/compute?seconds=' + s, btn);
+    }
+  </script>
+</body>
+</html>

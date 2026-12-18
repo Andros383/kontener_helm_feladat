@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-frontend
+spec:
+  selector:
+    matchLabels:
+      app: nginx-frontend
+
+  replicas: {{ .Values.nginx.replicas }}
+  template:
+    metadata:
+      labels:
+        app: nginx-frontend
+    spec:
+      containers:
+      - name: nginx-frontend
+        image: nginx
+        ports:
+        - containerPort: 80
+
+        volumeMounts:
+        - name: nginx-files
+          mountPath: /usr/share/nginx/html/nginx.html
+          subPath: nginx.html
+        - name: nginx-files
+          mountPath: /etc/nginx/templates/default.conf.template
+          subPath: default.conf.template
+
+        env: # az nginxes weboldal env variable-ből szedi ki a portot
+          - name: BACKEND_HOST
+            value: "python-backend"
+          - name: BACKEND_PORT
+            value: "{{ .Values.python.port }}"
+
+        resources:
+          requests:
+            cpu: "{{ .Values.nginx.resources.requests.cpu }}"
+            memory: "{{ .Values.nginx.resources.requests.memory }}"
+          limits:
+            cpu: "{{ .Values.nginx.resources.limits.cpu }}"
+            memory: "{{ .Values.nginx.resources.limits.memory }}"
+
+      volumes:
+      - name: nginx-files
+        configMap:
+            name: nginx-frontend-config

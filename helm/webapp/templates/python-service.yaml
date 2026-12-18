@@ -1,0 +1,11 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: python-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+    - port: {{ .Values.python.port }}
+      targetPort: 5000

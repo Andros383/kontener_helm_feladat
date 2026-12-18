@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-frontend-config
+data:
+  nginx.html: |-
+{{ .Files.Get "nginx-files/index.html" | indent 4 }}
+  default.conf.template: |-
+{{ .Files.Get "nginx-files/default.conf.template" | indent 4 }}

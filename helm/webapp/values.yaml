@@ -1,0 +1,45 @@
+python:
+  port: 12646 # RandomPort-1
+  image:
+    repository: andros383/kontenerek_python_app
+    tag: "1.0"
+  replicas: 2
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+nginx:
+  replicas: 1
+  service:
+    type: NodePort
+    nodePort: 31647 # RandomPort-2, ez nodePort, ezért 30 - 32 ezer között kell lennie
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+loadGenerator:
+  replicas: 1
+  config:
+    requestInterval: 1
+    computeDuration: 5
+    concurrentRequests: 3
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
