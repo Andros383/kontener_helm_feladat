@@ -57,7 +57,7 @@ A weboldal forráskódját a `helm/webapp/nginx-files/index.html`-ben lehet szer
 
 `load-generator.config.concurrentRequests`: Egyszerre történő kérések száma.
 
-# Futtatás, frissítés, törlés helm-el
+# Futtatás, frissítés, törlés helm-en keresztül
 Az applikációt a `./deploy.sh` futtatásával lehet telepíteni, és frissíteni is. Ehhez lehet futtatóvá kell tenni a fájlt:
 ```
 chmod +x ./deploy.sh
@@ -71,7 +71,7 @@ Az applikáció törlése:
 helm uninstall webapp -n a2pt9j
 ```
 
-# Weboldal elérése saját böngészőből.
+# Weboldal elérése saját böngészőből
 Az eléréshez ssh tunnellel kell átirányítani a forgalmat. Ehhez tudni kell egy tetszőleges node belső címét, `nginx.service.nodePort` értékét, és a cluster címét.
 
 Egy node belső címe a következő paranncsal lekérhető (`INTERNAL-IP` oszlop):
