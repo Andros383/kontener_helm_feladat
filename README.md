@@ -83,5 +83,6 @@ SSH tunnel létrehozása a 8080-as portra, kulcs használatával:
 ```
 ssh -i ./kulcs.pem -L 8080:<node-internal-address>:<nginx.service.nodePort> <cluster-user>@<cluster-ip>
 ```
+Így a böngészőben a `localhost:8080`-as címen elérhető lesz az oldal.
 
 
