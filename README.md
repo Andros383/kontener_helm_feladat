@@ -1,8 +1,8 @@
 A repo egy kubernetes konfigurációs házi feladathoz tartozik. Két szintű tesztalkalmazást valósít meg egy helm csomagban.
 
-A dokumentáció a documentation.pdf-ben olvasható.
+A dokumentáció a `documentation.pdf`-ben olvasható.
 
-A deploy.sh elindítja az alkalmazást az a2pt9j névtérben.
+A `deploy.sh` elindítja az alkalmazást az a2pt9j névtérben.
 # Applikáció felülnézete
 Az applikáció három részből áll.
 
